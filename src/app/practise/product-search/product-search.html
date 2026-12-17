@@ -1,0 +1,20 @@
+<label for="Products">Search Products
+    <input [formControl]="search" placeholder="Search Products" id="Products" />
+</label>
+<br>
+<label>Total: {{ products().length }}</label>
+@if (products().length > 0) {
+    <ul>
+        @for(product of products();track product.id) {
+            <li>
+                <p>{{ product.title }}</p>
+                <p>\${{ product.price }}</p>                
+            </li>
+        } @empty {
+            <li>No Products to show. Enter Search Term</li>
+        }
+    </ul>
+}
+@else {
+    <p>Searching...</p>
+}
