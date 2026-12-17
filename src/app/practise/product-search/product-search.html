@@ -1,20 +1,58 @@
-<label for="Products">Search Products
-    <input [formControl]="search" placeholder="Search Products" id="Products" />
-</label>
-<br>
-<label>Total: {{ products().length }}</label>
-@if (products().length > 0) {
-    <ul>
-        @for(product of products();track product.id) {
-            <li>
-                <p>{{ product.title }}</p>
-                <p>\${{ product.price }}</p>                
-            </li>
+<section class="product-search-page">
+  <section class="search-panel" aria-labelledby="search-heading">
+    <div class="search-heading-row">
+      <div>
+        <p class="search-eyebrow">Product catalogue</p>
+        <h1 id="search-heading">Find a product</h1>
+      </div>
+
+      <span class="result-total" aria-live="polite">
+        <strong>{{ products().length }}</strong>
+        <span>results</span>
+      </span>
+    </div>
+
+    <label class="search-box" for="Products">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="presentation">
+          <path d="M10.8 18a7.2 7.2 0 1 1 7.2-7.2A7.21 7.21 0 0 1 10.8 18Zm0-12.1a4.9 4.9 0 1 0 4.9 4.9 4.91 4.91 0 0 0-4.9-4.9ZM16.4 16.4l4 4" />
+        </svg>
+      </span>
+      <span class="sr-only">Search products</span>
+      <input
+        [formControl]="search"
+        placeholder="Search products..."
+        id="Products"
+        autocomplete="off"
+      />
+    </label>
+  </section>
+
+  <section class="results-section" aria-live="polite">
+    @if (products().length > 0) {
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card">
+            <div class="product-card-accent"></div>
+            <div class="product-card-body">
+              <h2>{{ product.title }}</h2>
+              <p class="product-price">${{ product.price }}</p>
+            </div>
+          </article>
         } @empty {
-            <li>No Products to show. Enter Search Term</li>
+          <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">⌕</div>
+            <h2>No products found</h2>
+            <p>Try a different search term.</p>
+          </div>
         }
-    </ul>
-}
-@else {
-    <p>Searching...</p>
-}
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-state-icon" aria-hidden="true">⌕</div>
+        <h2>Searching for products</h2>
+        <p>Enter a product name in the search field.</p>
+      </div>
+    }
+  </section>
+</section>
